@@ -97,6 +97,7 @@ struct RootView: View {
             case .export: ExportSheet()
             case .character(let id): CharacterSheet(characterID: id)
             case .renameProject: RenameProjectSheet()
+            case .voiceFX(let id): VoiceFXSheet(characterID: id)
             }
         }
         .overlay(alignment: .bottom) {

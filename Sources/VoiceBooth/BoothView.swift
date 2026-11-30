@@ -125,6 +125,11 @@ struct CharacterStrip: View {
                     .lineLimit(2)
             }
             Spacer()
+            Button { model.sheet = .voiceFX(character.id) } label: {
+                Label(character.fx.isActive ? "FX: \(character.fx.summary)" : "VOICE FX", systemImage: "slider.horizontal.3")
+            }
+            .buttonStyle(ComicButtonStyle(fill: character.fx.isActive ? Theme.pink : Theme.cyan, text: character.fx.isActive ? .white : Theme.ink, size: 13))
+            .help("Change how \(character.name) sounds: deeper, higher, feminine, masculine, auto-tune…")
             Text(line.key)
                 .font(.system(size: 12, design: .monospaced))
                 .foregroundStyle(.white.opacity(0.5))
@@ -410,7 +415,16 @@ struct TakeRow: View {
                 Label(playingClean ? "Stop" : "Cleaned", systemImage: playingClean ? "stop.fill" : "wand.and.stars")
             }
             .buttonStyle(.borderless)
-            .help("Hear it the way it will be exported (trimmed, rumble removed, level matched)")
+            .help("Hear it cleaned up (trimmed, rumble removed, level matched)")
+            if let c = model.character(model.selectedLine?.characterID ?? UUID()), c.fx.isActive {
+                let playingFX = player.playingID == take.url.path + "#fx"
+                Button { model.previewFX(take, fx: c.fx) } label: {
+                    Label(playingFX ? "Stop" : "With FX", systemImage: playingFX ? "stop.fill" : "slider.horizontal.3")
+                }
+                .buttonStyle(.borderless)
+                .disabled(model.fxBusy)
+                .help("Hear it with \(c.name)'s voice effects, the way it will be exported")
+            }
             Button { model.reveal(take.url) } label: { Image(systemName: "folder") }
                 .buttonStyle(.borderless)
                 .help("Show in Finder")

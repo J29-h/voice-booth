@@ -7,6 +7,12 @@
 - App built, icon, Info.plist with mic usage text, installed to /Applications.
 - Verified headlessly: script parser, DSP clean-up, export (WAV + manifest.json + lines.csv), off-screen renders of welcome/booth/recording/countdown.
 
+## Voice FX (2026-11-30)
+- `VoiceFX.swift`: per-character `VoiceFX` (pitch ±12 st, formant/"body" ±8, auto-tune key/scale/retune, 12 presets) + `VoiceChanger` (YIN pitch on ~12 kHz copy → resample by formant factor → TD-PSOLA back to original length). Takes never modified.
+- UI: `FXSheet.swift` (presets grid, sliders, preview on ★ take), "VOICE FX" button in booth character strip, "With FX" button on takes. Export toggle "Apply voice effects" (`ExportSettings.applyFX`), manifest `voiceFX` field. Order: FX → clean-up.
+- Tested headlessly on `say` speech: all presets hit target pitch within ~3%, length preserved, no NaN, ~0.1 s per 4 s line; formant shift direction confirmed on synthetic vowel; Robo-Tune raises in-key frames 16%→78%.
+- Not tested: live UI of the FX sheet, real mic takes.
+
 ## Pending
 - Real mic take and live-window check (user is trying it; mic permission prompt on first Record).
 

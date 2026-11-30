@@ -3,7 +3,7 @@ import AVFoundation
 import SwiftUI
 
 enum SheetKind: Identifiable {
-    case newProject, importScript, export, character(UUID), renameProject
+    case newProject, importScript, export, character(UUID), renameProject, voiceFX(UUID)
     var id: String {
         switch self {
         case .newProject: "new"
@@ -11,6 +11,7 @@ enum SheetKind: Identifiable {
         case .export: "export"
         case .character(let id): "char-\(id)"
         case .renameProject: "rename"
+        case .voiceFX(let id): "fx-\(id)"
         }
     }
 }
@@ -28,6 +29,7 @@ final class AppModel: ObservableObject {
         didSet { if selection != oldValue { player.stop(); refreshTakes() } }
     }
     @Published var takes: [TakeInfo] = []
+    @Published var fxBusy = false
     @Published var takeCounts: [String: Int] = [:]
     @Published var phase: Phase = .idle
     @Published var sheet: SheetKind?
@@ -453,6 +455,37 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Plays a take through a voice effect (and clean-up), processed off the main thread.
+    func previewFX(_ t: TakeInfo, fx: VoiceFX, id: String? = nil) {
+        let pid = id ?? t.url.path + "#fx"
+        if player.playingID == pid { player.stop(); return }
+        let target = project?.export.targetDB ?? -20
+        player.stop()
+        fxBusy = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result { () -> URL in
+                let (x, rate) = try DSP.readMono(t.url)
+                let y = DSP.clean(VoiceChanger.process(x, rate: rate, fx: fx), rate: rate, .init(targetDB: target))
+                let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("voicebooth-fx-\(UUID().uuidString).wav")
+                try DSP.writeWav(y, rate: rate, to: tmp, bits: 16)
+                return tmp
+            }
+            DispatchQueue.main.async {
+                self.fxBusy = false
+                switch result {
+                case .success(let url): self.player.play(url, id: pid)
+                case .failure(let e): self.errorMessage = "Couldn't preview: \(e.localizedDescription)"
+                }
+            }
+        }
+    }
+
+    func setFX(_ fx: VoiceFX, for characterID: UUID) {
+        guard var c = character(characterID) else { return }
+        c.fx = fx
+        updateCharacter(c)
+    }
+
     // MARK: recording
 
     func startMic() {
@@ -708,6 +741,7 @@ enum Exporter {
         let direction: String
         let duration: Double
         let take: String
+        var voiceFX: String? = nil
     }
 
     struct Manifest: Codable {
@@ -727,6 +761,7 @@ enum Exporter {
         var entries: [ManifestLine] = []
         for (i, item) in items.enumerated() {
             var (x, rate) = try DSP.readMono(item.take)
+            if s.applyFX && item.character.fx.isActive { x = VoiceChanger.process(x, rate: rate, fx: item.character.fx) }
             if s.cleanup { x = DSP.clean(x, rate: rate, .init(targetDB: s.targetDB)) }
             x = DSP.resample(x, from: rate, to: s.sampleRate)
             let rel = s.folderPerCharacter ? "\(Store.safeName(item.character.name))/\(item.line.key).wav" : "\(item.line.key).wav"
@@ -736,7 +771,8 @@ enum Exporter {
             entries.append(ManifestLine(id: item.line.key, character: item.character.name, file: rel,
                                         text: item.line.text, direction: item.line.direction,
                                         duration: (Double(x.count) / s.sampleRate * 1000).rounded() / 1000,
-                                        take: item.take.lastPathComponent))
+                                        take: item.take.lastPathComponent,
+                                        voiceFX: s.applyFX && item.character.fx.isActive ? item.character.fx.summary : nil))
             progress(Double(i + 1) / Double(items.count))
         }
         let manifest = Manifest(project: projectName, exportedAt: ISO8601DateFormatter().string(from: Date()),

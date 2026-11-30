@@ -7,6 +7,8 @@ struct VoiceCharacter: Codable, Identifiable, Hashable {
     var color: String
     /// Voice notes: how this character sounds (age, accent, energy…). Shown in the booth.
     var notes: String = ""
+    /// Voice changer applied on preview/export (takes stay untouched).
+    var fx = VoiceFX()
 
     init(name: String, color: String, notes: String = "") {
         self.name = name
@@ -20,6 +22,7 @@ struct VoiceCharacter: Codable, Identifiable, Hashable {
         name = try c.decodeIfPresent(String.self, forKey: .name) ?? "Character"
         color = try c.decodeIfPresent(String.self, forKey: .color) ?? Theme.palette[0]
         notes = try c.decodeIfPresent(String.self, forKey: .notes) ?? ""
+        fx = try c.decodeIfPresent(VoiceFX.self, forKey: .fx) ?? VoiceFX()
     }
 }
 
@@ -59,6 +62,8 @@ struct ExportSettings: Codable, Hashable {
     /// Loudness target for cleaned lines, dBFS RMS of the speech.
     var targetDB: Double = -20
     var folderPerCharacter = true
+    /// Apply each character's voice effects on export.
+    var applyFX = true
 
     init() {}
 
@@ -70,6 +75,7 @@ struct ExportSettings: Codable, Hashable {
         cleanup = try c.decodeIfPresent(Bool.self, forKey: .cleanup) ?? d.cleanup
         targetDB = try c.decodeIfPresent(Double.self, forKey: .targetDB) ?? d.targetDB
         folderPerCharacter = try c.decodeIfPresent(Bool.self, forKey: .folderPerCharacter) ?? d.folderPerCharacter
+        applyFX = try c.decodeIfPresent(Bool.self, forKey: .applyFX) ?? d.applyFX
     }
 }
 

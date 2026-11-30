@@ -49,6 +49,14 @@ HERO: Hello?!
 
 Screenplay layout also works: a NAME on its own line, then the dialogue. So do CSV files (`character,text,id,direction`) and JSON. You can also add lines by hand with **⌘L**.
 
+## Voice FX
+
+Click **VOICE FX** next to the character's name to change how they sound:
+- Presets: Deeper, Higher, Feminine, Masculine, Muscular, Kid, Giant, Monster, Chipmunk, Robo-Tune, Smooth Tune.
+- **Pitch** moves the note; **Body** changes the size of the voice (bigger = masculine, smaller = feminine).
+- **Auto-Tune** snaps to a key and scale; **Retune** goes from robotic snap to natural.
+- Effects are per character and are applied on preview (**With FX**) and export. Your recordings are never changed.
+
 ## Export (⌘E)
 
 Export writes one WAV per line:

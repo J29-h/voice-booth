@@ -255,6 +255,7 @@ struct ExportSheet: View {
 
             Form {
                 Toggle("Clean up audio (trim silence, remove rumble, match loudness)", isOn: $s.cleanup)
+                Toggle("Apply each character's voice effects (pitch, body, auto-tune)", isOn: $s.applyFX)
                 Picker("Loudness", selection: $s.targetDB) {
                     Text("Quiet (−24 dB)").tag(-24.0)
                     Text("Standard (−20 dB)").tag(-20.0)
