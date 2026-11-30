@@ -62,6 +62,20 @@ struct BoothHeader: View {
             }
             .frame(maxWidth: 230)
             .help("Microphone")
+            Menu {
+                Picker("Noise cancellation", selection: $model.noiseLevel) {
+                    ForEach(Enhance.NoiseLevel.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.inline)
+                Divider()
+                Toggle("Far-from-mic boost (as loud as possible)", isOn: $model.farBoost)
+                Divider()
+                Text("Applied to each new take when it's saved.\nThe untouched recording is kept in the take's raw folder.")
+            } label: {
+                Label(model.noiseLevel == .off && !model.farBoost ? "RAW MIC" : "CLEAN MIC", systemImage: "waveform.badge.minus")
+            }
+            .fixedSize()
+            .help("Noise cancellation and boost for quiet / far-away voices")
             LevelMeter()
         }
         .padding(.horizontal, 20)

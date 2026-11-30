@@ -49,6 +49,13 @@ HERO: Hello?!
 
 Screenplay layout also works: a NAME on its own line, then the dialogue. So do CSV files (`character,text,id,direction`) and JSON. You can also add lines by hand with **⌘L**.
 
+## Clean mic
+
+The **CLEAN MIC** menu in the header controls what happens to each new take when it's saved:
+- **Noise cancellation**: Off / Light / Strong. Removes fan, AC, hum and room hiss.
+- **Far-from-mic boost** makes a quiet or distant voice clear and as loud as possible without clipping.
+- The untouched recording is kept in the take's `raw` folder.
+
 ## Voice FX
 
 Click **VOICE FX** next to the character's name to change how they sound:

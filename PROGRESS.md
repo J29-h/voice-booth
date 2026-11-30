@@ -13,6 +13,12 @@
 - Tested headlessly on `say` speech: all presets hit target pitch within ~3%, length preserved, no NaN, ~0.1 s per 4 s line; formant shift direction confirmed on synthetic vowel; Robo-Tune raises in-key frames 16%→78%.
 - Not tested: live UI of the FX sheet, real mic takes.
 
+## Clean mic (2026-11-30)
+- `Enhance.swift`: on save, take is processed: 80 Hz HPF → STFT noise reduction (10th-percentile noise floor, over-subtraction, gain floor, time/frequency smoothing) → presence EQ (+4 dB @3.2k, −2 dB @220) → voice levelling (overall gain + ±6 dB ride, pauses pulled down) → maximize to −1.5 dBFS (99.9th pct) → soft limiter.
+- Header "CLEAN MIC" menu: noise Off/Light/Strong, far-from-mic boost toggle (UserDefaults, default Light + boost). Raw original kept at `takes/<line>/raw/take-NN.wav`.
+- Tested on simulated far voice (−41 dB speech, fan noise + hum): speech → −13 dB, SNR 9.5 → 22.7 dB, peak −1 dBFS, ~0.04 s per 7 s.
+- Not tested: live mic, the header menu on screen. Deleting a take leaves its raw copy.
+
 ## Pending
 - Real mic take and live-window check (user is trying it; mic permission prompt on first Record).
 

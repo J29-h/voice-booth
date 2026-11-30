@@ -30,6 +30,13 @@ final class AppModel: ObservableObject {
     }
     @Published var takes: [TakeInfo] = []
     @Published var fxBusy = false
+    /// Applied to every new take when it's saved (raw copy kept in takes/<line>/raw/).
+    @Published var noiseLevel: Enhance.NoiseLevel = Enhance.NoiseLevel(rawValue: UserDefaults.standard.object(forKey: "noiseLevel") as? Int ?? 1) ?? .light {
+        didSet { UserDefaults.standard.set(noiseLevel.rawValue, forKey: "noiseLevel") }
+    }
+    @Published var farBoost: Bool = UserDefaults.standard.object(forKey: "farBoost") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(farBoost, forKey: "farBoost") }
+    }
     @Published var takeCounts: [String: Int] = [:]
     @Published var phase: Phase = .idle
     @Published var sheet: SheetKind?
@@ -572,15 +579,26 @@ final class AppModel: ObservableObject {
         }
         do {
             let url = try Store.nextTakeURL(dir, key: l.key)
-            try DSP.writeWav(samples, rate: rate, to: url, bits: 24)
+            let enhance = noiseLevel != .off || farBoost
+            if enhance {
+                let raw = url.deletingLastPathComponent().appendingPathComponent("raw", isDirectory: true)
+                try FileManager.default.createDirectory(at: raw, withIntermediateDirectories: true)
+                try DSP.writeWav(samples, rate: rate, to: raw.appendingPathComponent(url.lastPathComponent), bits: 24)
+                let out = Enhance.process(samples, rate: rate, .init(noise: noiseLevel, boost: farBoost))
+                try DSP.writeWav(out, rate: rate, to: url, bits: 24)
+            } else {
+                try DSP.writeWav(samples, rate: rate, to: url, bits: 24)
+            }
             refreshTakes()
             let peak = samples.reduce(Float(0)) { max($0, abs($1)) }
-            if peak < 0.02 {
+            if peak < 0.003 {
+                showToast("Saved — but almost nothing was heard. Check the mic picker.")
+            } else if peak < 0.02 && !farBoost {
                 showToast("Saved — but it's very quiet. Check the mic picker.")
             } else if peak > 0.985 {
                 showToast("Saved — it clipped. Back off the mic a little.")
             } else {
-                showToast("Saved take \(Store.takeNumber(url))")
+                showToast("Saved take \(Store.takeNumber(url))" + (enhance ? " · cleaned" : ""))
             }
             if autoAdvance { next() }
         } catch {
