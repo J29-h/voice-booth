@@ -29,3 +29,4 @@
 
 - 2026-12-20: README: screenshot + recording-workflow GIF (docs/), "try only, all rights reserved" notice. GIF made from a made-up demo project with synthetic `say` voices.
 - 2026-12-20: README: Voice FX GIF (docs/voice-fx.gif).
+- 2026-12-20: README visuals are all GIFs now: tour.gif (lines, filter, search, import, export), workflow.gif (record a take), voice-fx.gif.
