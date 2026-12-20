@@ -74,6 +74,8 @@ The **CLEAN MIC** menu in the header controls what happens to each new take when
 
 ## Voice FX
 
+![Voice FX presets](docs/voice-fx.gif)
+
 Click **VOICE FX** next to the character's name to change how they sound:
 - Presets: Deeper, Higher, Feminine, Masculine, Muscular, Kid, Giant, Monster, Chipmunk, Robo-Tune, Smooth Tune.
 - **Pitch** moves the note; **Body** changes the size of the voice (bigger = masculine, smaller = feminine).
