@@ -24,3 +24,5 @@
 
 ## Known issues
 - None reported yet.
+
+- 2026-12-20: published as a public repo: https://github.com/J29-h/voice-booth (README has install steps; fresh-clone build tested).
