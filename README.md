@@ -2,6 +2,12 @@
 
 A native Mac app for recording your characters' voices for games, animations and videos. It has a teleprompter, multiple takes per line, one-key recording, audio clean-up, and game-ready export.
 
+![Voice Booth](docs/screenshot.png)
+
+**Recording a line:** pick the best take, 3-2-1 count-in, record, and it jumps to the next line.
+
+![Recording workflow](docs/workflow.gif)
+
 ## Install
 
 You need a Mac with Apple Silicon (M1 or newer), macOS 14 Sonoma or later, and Apple's command-line tools (run `xcode-select --install` once if you don't have them).
@@ -97,3 +103,7 @@ cd "voice-booth-app" && ./scripts/build-app.sh --install
 ```
 
 The source is SwiftUI in `Sources/VoiceBooth/`. It needs no Xcode project, only the Swift toolchain. The app is ad-hoc signed, so it runs on this Mac only. To share it, you'd need to sign it with an Apple Developer ID.
+
+## Using this code
+
+You're welcome to download, build and use Voice Booth for your own recordings. The code is **not** open source: all rights are reserved, so please don't copy, modify or redistribute it.

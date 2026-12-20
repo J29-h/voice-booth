@@ -26,3 +26,5 @@
 - None reported yet.
 
 - 2026-12-20: published as a public repo: https://github.com/J29-h/voice-booth (README has install steps; fresh-clone build tested).
+
+- 2026-12-20: README: screenshot + recording-workflow GIF (docs/), "try only, all rights reserved" notice. GIF made from a made-up demo project with synthetic `say` voices.
