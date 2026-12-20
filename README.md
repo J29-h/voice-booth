@@ -2,7 +2,17 @@
 
 A native Mac app for recording your characters' voices for games, animations and videos. It has a teleprompter, multiple takes per line, one-key recording, audio clean-up, and game-ready export.
 
-It's installed at **/Applications/Voice Booth.app**. Open it from Launchpad or Spotlight (⌘Space → "Voice Booth"), or drag it to your Dock to keep it there.
+## Install
+
+You need a Mac with Apple Silicon (M1 or newer), macOS 14 Sonoma or later, and Apple's command-line tools (run `xcode-select --install` once if you don't have them).
+
+```bash
+git clone https://github.com/J29-h/voice-booth.git
+cd voice-booth
+./scripts/build-app.sh --install
+```
+
+This builds **Voice Booth.app** and copies it to `/Applications`. Open it from Launchpad or Spotlight (⌘Space → "Voice Booth"), or drag it to your Dock to keep it there.
 
 The first time you press Record, macOS asks for microphone access. Click **Allow**. If you said no by mistake, go to **Booth → Microphone Privacy Settings…**.
 
