@@ -10,9 +10,20 @@ A native Mac app for recording your characters' voices for games, animations and
 
 **Recording a line:** press Record, 3-2-1 count-in, read the line, stop. The take is cleaned, saved, and the next line comes up.
 
-## Install
+## Download
 
-You need a Mac with Apple Silicon (M1 or newer), macOS 14 Sonoma or later, and Apple's command-line tools (run `xcode-select --install` once if you don't have them).
+1. Download **Voice-Booth-1.0-mac-apple-silicon.zip** from the [latest release](https://github.com/J29-h/voice-booth/releases/latest).
+2. Double-click the zip, then drag **Voice Booth** into your **Applications** folder.
+3. The first time you open it, macOS blocks it because the app isn't from the App Store or a registered Apple developer:
+   - Click **Done** on the warning.
+   - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to "Voice Booth".
+   - Confirm with **Open Anyway** again. After that it opens normally.
+
+You need a Mac with Apple Silicon (M1 or newer) and macOS 14 Sonoma or later.
+
+## Build it yourself
+
+If you'd rather build from source, you need Apple's command-line tools (run `xcode-select --install` once):
 
 ```bash
 git clone https://github.com/J29-h/voice-booth.git
@@ -20,9 +31,7 @@ cd voice-booth
 ./scripts/build-app.sh --install
 ```
 
-This builds **Voice Booth.app** and copies it to `/Applications`. Open it from Launchpad or Spotlight (⌘Space → "Voice Booth"), or drag it to your Dock to keep it there.
-
-The first time you press Record, macOS asks for microphone access. Click **Allow**. If you said no by mistake, go to **Booth → Microphone Privacy Settings…**.
+This builds **Voice Booth.app** and copies it to `/Applications`.
 
 ## How it's organised
 
