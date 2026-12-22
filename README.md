@@ -2,6 +2,8 @@
 
 A native Mac app for recording your characters' voices for games, animations and videos. It has a teleprompter, multiple takes per line, one-key recording, audio clean-up, and game-ready export.
 
+**⬇️ [Download Voice Booth for Mac](https://github.com/J29-h/voice-booth/releases/latest)** (Apple Silicon, macOS 14+) · [All releases](https://github.com/J29-h/voice-booth/releases)
+
 ![Voice Booth tour](docs/tour.gif)
 
 **A quick tour:** switch between characters and lines, filter what's left to record, search, paste a script, and export game-ready files.

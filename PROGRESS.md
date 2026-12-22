@@ -31,3 +31,6 @@
 - 2026-12-20: README: Voice FX GIF (docs/voice-fx.gif).
 - 2026-12-20: README visuals are all GIFs now: tour.gif (lines, filter, search, import, export), workflow.gif (record a take), voice-fx.gif.
 - 2026-12-20: GitHub release v1.0 with the built app (zip, Apple Silicon, ad-hoc signed — not notarized, README explains "Open Anyway"). `dist/` git-ignored.
+
+## 2026-12-22
+- README: added a download link to the latest release at the top.
